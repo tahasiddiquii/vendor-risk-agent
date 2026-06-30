@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vendor-risk-agent"
+version = "0.1.0"
+description = "A third-party security review agent: assess a vendor's security questionnaire against your policy, classify each control, score the risk, and draft a cited risk memo — with human sign-off and a gate that no critical gap is ever auto-cleared. Fully offline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Taha Siddiqui", email = "work.tahasiddiqui@gmail.com" }]
+keywords = [
+  "ai-agents", "agentic-workflow", "security", "grc", "vendor-risk",
+  "third-party-risk", "compliance", "human-in-the-loop", "risk-scoring",
+  "owasp", "llmops", "python",
+]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "pydantic-settings>=2.2",
+  "rich>=13.7",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.30"]
+anthropic = ["anthropic>=0.30"]
+dev = ["ruff>=0.6", "pytest>=8.2", "pre-commit>=3.7"]
+
+[project.scripts]
+vendor-risk = "vendor_risk.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tahasiddiquii/vendor-risk-agent"
+Source = "https://github.com/tahasiddiquii/vendor-risk-agent"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vendor_risk"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501", "B008", "UP042"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+addopts = "-q"
+testpaths = ["tests"]

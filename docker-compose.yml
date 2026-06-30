@@ -1,0 +1,10 @@
+services:
+  eval:
+    build: .
+    image: vendor-risk-agent:latest
+    command: ["eval"]
+
+  run:
+    build: .
+    image: vendor-risk-agent:latest
+    command: ["run"]

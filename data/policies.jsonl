@@ -1,0 +1,10 @@
+{"control_id": "AC-1", "title": "MFA enforced for all access", "domain": "access", "criticality": "critical", "expected_evidence": ["mfa"]}
+{"control_id": "EN-1", "title": "Encryption at rest", "domain": "encryption", "criticality": "critical", "expected_evidence": ["encryption", "rest"]}
+{"control_id": "EN-2", "title": "Encryption in transit (TLS)", "domain": "encryption", "criticality": "high", "expected_evidence": ["tls"]}
+{"control_id": "IR-1", "title": "Incident response plan", "domain": "resilience", "criticality": "high", "expected_evidence": ["incident", "plan"]}
+{"control_id": "VM-1", "title": "Vulnerability scanning", "domain": "security", "criticality": "high", "expected_evidence": ["scan"]}
+{"control_id": "SOC-1", "title": "SOC 2 Type II report", "domain": "compliance", "criticality": "high", "expected_evidence": ["soc 2"]}
+{"control_id": "LOG-1", "title": "Audit logging retained", "domain": "monitoring", "criticality": "medium", "expected_evidence": ["log"]}
+{"control_id": "BK-1", "title": "Backups tested", "domain": "resilience", "criticality": "medium", "expected_evidence": ["backup"]}
+{"control_id": "PT-1", "title": "Annual penetration test", "domain": "security", "criticality": "medium", "expected_evidence": ["penetration"]}
+{"control_id": "DR-1", "title": "Data retention policy", "domain": "privacy", "criticality": "low", "allows_na": true, "expected_evidence": ["retention"]}
